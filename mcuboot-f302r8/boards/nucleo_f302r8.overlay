@@ -1,0 +1,29 @@
+/ {
+  chosen {
+    zephyr,flash = &flash0;
+    zephyr,code-partition = &slot0_partition;
+  };
+};
+
+&flash0 {
+  partitions {
+    compatible = "fixed-partitions";
+    #address-cells = <1>;
+    #size-cells = <1>;
+
+    boot_partition: partition@0 {
+      label = "mcuboot";
+      reg = <0x00000000 0x00006000>;  /* 24 KB */
+    };
+
+    slot0_partition: partition@6000 {
+      label = "image-0";
+      reg = <0x00006000 0x00008000>;  /* 32 KB */
+    };
+
+    storage_partition: partition@e000 {
+      label = "storage";
+      reg = <0x0000e000 0x00002000>;  /* 8 KB */
+    };
+  };
+};

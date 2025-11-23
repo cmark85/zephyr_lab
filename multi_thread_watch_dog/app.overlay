@@ -1,0 +1,10 @@
+/ {
+    aliases {
+        led0 = &green_led_2;   /* Nucleo LD2 (PB13) */
+        sw0  = &user_button;   /* B1 (PC13，低有效) */
+    };
+};
+
+&iwdg {
+    status = "okay";
+};

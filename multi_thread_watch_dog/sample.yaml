@@ -1,0 +1,7 @@
+sample:
+  name: RT demo (threads + ISR + heap + WDT)
+tests:
+  sample.rt_demo:
+    tags: demo
+    build_only: true
+    platform_allow: nucleo_f302r8

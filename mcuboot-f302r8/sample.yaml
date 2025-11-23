@@ -1,0 +1,7 @@
+sample:
+  name: mcuboot practice
+tests:
+  sample.mcuboot.f302r8:
+    tags: demo
+    build_only: true
+    platform_allow: nucleo_f302r8
