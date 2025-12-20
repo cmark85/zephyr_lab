@@ -1,0 +1,29 @@
+/* app.overlay */
+
+&arduino_spi {
+    status = "okay";
+
+    cs-gpios = <&gpiob 6 GPIO_ACTIVE_LOW>;
+
+    ssd1306: ssd1306@0 {
+        compatible = "solomon,ssd1306fb";
+        reg = <0>; 
+        
+        spi-max-frequency = <4000000>; 
+        
+        width = <128>;
+        height = <64>;
+        
+        segment-offset = <0>;
+        page-offset = <0>;
+        display-offset = <0>;
+        multiplex-ratio = <63>;
+        segment-remap;   
+        com-invdir;      
+        
+        prechargep = <0x22>;
+        
+        data-cmd-gpios = <&gpioc 7 GPIO_ACTIVE_HIGH>; 
+        reset-gpios = <&gpioa 9 GPIO_ACTIVE_LOW>;    
+    };
+};
